@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Maldevta to Sarona 3D Hill Climb</title>
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+      "cannon-es": "https://unpkg.com/cannon-es@0.20.0/dist/cannon-es.js"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="game-container"></div>
+
+  <!-- Pre-drive Vehicle Selector Overlay -->
+  <div id="menu-overlay" class="overlay">
+    <div class="menu-card">
+      <h1>MALDEVTA &rarr; SARONA</h1>
+      <p class="subtitle">Dehradun, Uttarakhand &bull; 850m to 1,520m Climb</p>
+      <div class="vehicle-grid">
+        <button class="vehicle-btn active" data-vehicle="suv">
+          <div class="v-title">Compact SUV / Hill Hatch</div>
+          <div class="v-desc">Agile &bull; Stiff suspension &bull; Light mass &bull; Gravel wheelspin</div>
+        </button>
+        <button class="vehicle-btn" data-vehicle="bus">
+          <div class="v-title">Uttarakhand Mountain Bus</div>
+          <div class="v-desc">BUSSID-style &bull; Heavy mass &bull; Soft air suspension &bull; Wide swing</div>
+        </button>
+      </div>
+      <button id="start-btn" class="primary-btn">START CLIMB</button>
+      <p class="hint">Tip: Use Low Gear (L) on steep hairpins. Keyboard (WASD/Arrows, Space=Handbrake, C=Cam, H=Lights, W=Wipers) also supported.</p>
+    </div>
+  </div>
+
+  <!-- Top HUD -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="hud-stats">
+        <div class="stat"><span id="hud-alt">850</span><small>m ALT</small></div>
+        <div class="stat"><span id="hud-speed">0</span><small>KM/H</small></div>
+        <div class="stat"><span id="hud-rpm">800</span><small>RPM</small></div>
+        <div class="stat"><span id="hud-fps">60</span><small>FPS</small></div>
+      </div>
+      <div class="hud-actions">
+        <button id="btn-cam" class="hud-btn">CAM: CHASE</button>
+        <button id="btn-ctrl-mode" class="hud-btn">WHEEL</button>
+        <button id="btn-lights" class="hud-btn">LIGHTS</button>
+        <button id="btn-wipers" class="hud-btn">WIPERS</button>
+        <label class="hud-btn file-label">
+          LOAD DEM
+          <input type="file" id="dem-upload" accept="image/png,image/jpeg" hidden />
+        </label>
+        <button id="btn-reset" class="hud-btn">RESET</button>
+      </div>
+    </div>
+
+    <!-- Bottom Controls -->
+    <div class="hud-bottom">
+      <!-- Left: Steering -->
+      <div class="ctrl-left">
+        <div id="wheel-container">
+          <div id="touch-wheel">
+            <div class="wheel-spoke spoke-h"></div>
+            <div class="wheel-spoke spoke-v"></div>
+            <div class="wheel-hub"></div>
+          </div>
+        </div>
+        <div id="btn-steer-container" class="hidden">
+          <button id="steer-left" class="steer-btn">&larr;</button>
+          <button id="steer-right" class="steer-btn">&rarr;</button>
+        </div>
+      </div>
+
+      <!-- Center: Gear Selector & Handbrake -->
+      <div class="ctrl-center">
+        <div class="gear-box">
+          <button class="gear-btn active" data-gear="D">D</button>
+          <button class="gear-btn" data-gear="L">L</button>
+          <button class="gear-btn" data-gear="R">R</button>
+        </div>
+        <button id="btn-handbrake" class="hb-btn">P</button>
+      </div>
+
+      <!-- Right: Pedals -->
+      <div class="ctrl-right">
+        <button id="pedal-brake" class="pedal brake-pedal">BRAKE</button>
+        <button id="pedal-gas" class="pedal gas-pedal">GAS</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>
